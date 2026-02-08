@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let team = [
+    "P01-Messi-Tien dao",
+    "P02-Ronaldo-Tien dao",
+    "P03-Neymar-Tien ve",
+    "P04-Kante-Tien ve phong ngu",
+    "P05-Beckham-Hau ve"
+];
+
+function getShortestPlayerName() {
+    let shortestName = team[0].split("-")[1];
+
+    for (let i = 1; i < team.length; i++) {
+        let name = team[i].split("-")[1];
+        if (name.length < shortestName.length) {
+            shortestName = name;
+        }
+    }
+    return shortestName;
+}
+
+function countPlayersWithPositionLengthGreaterThan(length) {
+    let count = 0;
+
+    for (let i = 0; i < team.length; i++) {
+        let position = team[i].split("-")[2];
+        if (position.length > length) {
+            count++;
+        }
+    }
+    return count;
+}
+
+console.log(getShortestPlayerName());
+console.log(countPlayersWithPositionLengthGreaterThan(7));
+
+    </script>
+</body>
+</html>

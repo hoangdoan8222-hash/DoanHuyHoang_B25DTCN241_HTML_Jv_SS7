@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý đội bóng</title>
+</head>
+<body>
+
+<script>
+    let playerIds = [];
+    let playerPositions = [];
+
+    let positions = ["Thủ môn", "Hậu vệ", "Tiền vệ", "Tiền đạo"];
+
+    function printTeamRoster() {
+        console.log("\nĐội bóng hiện tại (" + playerIds.length + " cầu thủ):");
+        for (let i = 0; i < playerIds.length; i++) {
+            console.log((i + 1) + ". " + playerIds[i] + " - " + playerPositions[i]);
+        }
+    }
+
+    function findPlayersByPosition(position) {
+        let indexes = [];
+        for (let i = 0; i < playerPositions.length; i++) {
+            if (playerPositions[i] === position) {
+                indexes.push(i);
+            }
+        }
+        return indexes;
+    }
+
+    let n = Number(prompt("Có bao nhiêu cầu thủ cần nhập vào đội bóng ?"));
+
+    for (let i = 0; i < n; i++) {
+        console.log("\nNhập cầu thủ " + (i + 1) + " :");
+
+        let id;
+        let isDuplicate;
+
+        do {
+            id = prompt("Mã cầu thủ :");
+            isDuplicate = false;
+
+            for (let j = 0; j < playerIds.length; j++) {
+                if (playerIds[j] === id) {
+                    isDuplicate = true;
+                    alert("Mã cầu thủ đã tồn tại! Nhập lại.");
+                    break;
+                }
+            }
+        } while (isDuplicate);
+
+        playerIds.push(id);
+
+        let posChoice;
+        do {
+            posChoice = Number(
+                prompt("Vị trí (1: Thủ môn 2: Hậu vệ 3: Tiền vệ 4: Tiền đạo) :")
+            );
+        } while (posChoice < 1 || posChoice > 4);
+
+        playerPositions.push(positions[posChoice - 1]);
+    }
+
+    let choice = Number(
+        prompt("Nhập vị trí cầu thủ muốn đếm số lượng (1: Thủ môn , 2: Hậu vệ , 3: Tiền vệ, 4: Tiền đạo) :")
+    );
+
+    let selectedPosition = positions[choice - 1];
+
+    printTeamRoster();
+
+    let resultIndexes = findPlayersByPosition(selectedPosition);
+
+    console.log("\nSố cầu thủ ở vị trí " + selectedPosition + ": " + resultIndexes.length);
+    console.log("Các chỉ số cầu thủ ở vị trí " + selectedPosition + ": " + resultIndexes.join(", "));
+</script>
+
+</body>
+</html>
+
+</body>
+</html>

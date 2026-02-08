@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=script, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   
+let players = [];
+let goals = [];
+
+function addPlayer(name, goal) {
+    players.push(name);
+    goals.push(goal);
+    console.log("Đã thêm cầu thủ " + name + " thành công.");
+}
+
+
+function showSquad() {
+    if (players.length === 0) {
+        console.log("Đội bóng chưa có cầu thủ nào.");
+        return;
+    }
+
+    console.log("=== DANH SÁCH ĐỘI HÌNH ===");
+    for (let i = 0; i < players.length; i++) {
+        console.log((i + 1) + ". " + players[i] + " - " + goals[i] + " bàn");
+    }
+}
+
+// ====== Function Expression: tính tổng bàn thắng ======
+const getTotalGoals = function () {
+    let total = 0;
+    for (let i = 0; i < goals.length; i++) {
+        total += goals[i];
+    }
+    return total;
+};
+
+// ====== Hàm tìm số bàn thắng cao nhất ======
+function findMostGoals(goalsArray) {
+    if (goalsArray.length === 0) return 0;
+
+    let max = goalsArray[0];
+    for (let i = 1; i < goalsArray.length; i++) {
+        if (goalsArray[i] > max) {
+            max = goalsArray[i];
+        }
+    }
+    return max;
+}
+
+// ====== Chương trình chính ======
+function main() {
+    let choice;
+
+    do {
+        choice = prompt(
+            "--- QUẢN LÝ ĐỘI BÓNG ---\n" +
+            "1. Nhập cầu thủ mới\n" +
+            "2. Xem danh sách đội hình\n" +
+            "3. Xem thành tích toàn đội\n" +
+            "4. Tìm Vua phá lưới\n" +
+            "0. Thoát\n\n" +
+            "Người dùng chọn:"
+        );
+
+        switch (choice) {
+            case "1":
+                let name = prompt("Nhập tên cầu thủ:");
+                let goal = Number(prompt("Nhập số bàn thắng:"));
+
+                if (name && !isNaN(goal)) {
+                    addPlayer(name, goal);
+                } else {
+                    console.log("Dữ liệu không hợp lệ!");
+                }
+                break;
+
+            case "2":
+                showSquad();
+                break;
+
+            case "3":
+                let totalGoals = getTotalGoals();
+                console.log("=> Tổng số bàn thắng của cả đội là: " + totalGoals + " bàn.");
+                break;
+
+            case "4":
+                let maxGoals = findMostGoals(goals);
+
+                if (maxGoals === 0 && goals.length === 0) {
+                    console.log("Đội bóng chưa có dữ liệu.");
+                } else {
+                    // Nâng cao: tìm tên vua phá lưới
+                    let index = goals.indexOf(maxGoals);
+                    let bestPlayer = players[index];
+
+                    console.log(
+                        "=> Vua phá lưới hiện tại: " +
+                        bestPlayer +
+                        " với " +
+                        maxGoals +
+                        " bàn."
+                    );
+                }
+                break;
+
+            case "0":
+                console.log("Đã thoát chương trình.");
+                break;
+
+            default:
+                console.log("Lựa chọn không hợp lệ!");
+        }
+    } while (choice !== "0");
+}
+
+// ====== Chạy chương trình ======
+main();
+
+</body>
+</html>

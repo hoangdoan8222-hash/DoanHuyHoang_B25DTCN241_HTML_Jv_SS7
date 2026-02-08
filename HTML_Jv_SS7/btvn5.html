@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý đội bóng</title>
+</head>
+<body>
+
+<h2>Quản lý đội bóng đá</h2>
+
+<script>
+    let players = [
+        "P001-Nguyễn Văn A-Thủ môn",
+        "P002-Trần Thị B-Hậu vệ",
+        "P003-Lê Văn C-Hậu vệ",
+        "P004-Phạm Văn D-Tiền vệ",
+        "P005-Hoàng Thị E-Tiền đạo"
+    ];
+
+    function printTeamRoster() {
+        document.write("<h3>Danh sách cầu thủ</h3>");
+
+        for (let i = 0; i < players.length; i++) {
+            let parts = players[i].split("-");
+            let code = parts[0];
+            let name = parts[1];
+            let position = parts[2];
+
+            document.write(
+                (i + 1) + ". Mã: " + code +
+                " | Tên: " + name +
+                " | Vị trí: " + position + "<br>"
+            );
+        }
+    }
+
+    function pushPlayer(name, position) {
+        let newCode = "P" + (players.length + 1).toString().padStart(3, "0");
+        let playerString = newCode + "-" + name + "-" + position;
+        players.push(playerString);
+    }
+
+    printTeamRoster();
+
+    document.write("<hr>");
+
+    pushPlayer("Đinh Văn F", "Tiền vệ");
+
+    document.write("<h3>Sau khi thêm cầu thủ</h3>");
+    printTeamRoster();
+</script>
+
+</body>
+</html>
